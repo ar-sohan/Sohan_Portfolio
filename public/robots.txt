@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://your-domain.com/sitemap-index.xml
+Sitemap: https://md-arif-shahriar-portfolio.netlify.app/sitemap-index.xml

@@ -18,6 +18,7 @@ const projects = defineCollection({
       coverAlt: z.string(),
       live: z.url().optional(),
       code: z.url().optional(),
+      links: z.array(z.object({ label: z.string(), href: z.url() })).default([]), // any extra links
       featured: z.boolean().default(false), // show on the home page
       order: z.number().default(99), // lower comes first
     }),

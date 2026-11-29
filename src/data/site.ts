@@ -1,104 +1,181 @@
 /**
  * ─────────────────────────────────────────────────────────────
  *  YOUR DETAILS LIVE HERE (projects live in src/content/projects/).
- *  Search for TODO and replace the placeholders.
  * ─────────────────────────────────────────────────────────────
  */
+import type { ImageMetadata } from "astro";
+import aspire from "../assets/certs/aspire-leaders.png";
+import freecodecamp from "../assets/certs/freecodecamp-rwd.png";
+import cisco from "../assets/certs/cisco-it-essentials.png";
+import uylab from "../assets/certs/uylab-digital-marketing.png";
+import outskill from "../assets/certs/outskill-genai.jpg";
+import poster from "../assets/certs/aiub-physics-poster.png";
+import python from "../assets/certs/sololearn-python.jpg";
+import sql from "../assets/certs/sololearn-sql.jpg";
 
 export const person = {
-  name: "Sohan", // TODO: full name, e.g. "Sohan Ahmed"
-  role: "Full-stack developer", // TODO
-  // One sentence for the home page and search results.
-  tagline: "I design and build fast, accessible web products, from the database to the last pixel.", // TODO
+  name: "Md Arif Shahriar",
+  nickname: "Sohan",
+  role: "Full-stack developer and CSE student",
+  tagline: "I build full-stack web apps and research AI agents that have to work in the real world.",
   intro:
-    "I work across React, Node and the cloud. Most of what I do sits where product meets engineering: turning a rough idea into something people can use the same week.", // TODO
-  email: "you@example.com", // TODO: where messages from the contact form go too
+    "I study Computer Science & Engineering at American International University-Bangladesh. I build with Next.js, NestJS and PostgreSQL, and my thesis explores AI coaching for people with prediabetes.",
+  email: "arsohan101@gmail.com",
   phone: "", // optional, e.g. "+880 1XXX-XXXXXX"
   city: "Dhaka, Bangladesh",
   timeZone: "Asia/Dhaka",
   openToWork: true, // shows "Available for work" across the site
-  availability: "Open to full-time roles and freelance projects from January 2027.", // TODO
-  resumeUrl: "/resume.pdf", // TODO: add public/resume.pdf, or "" to hide
-  photo: "", // optional: "/me.jpg" in public/
+  availability: "Open to internships, junior developer roles and freelance web projects.",
+  resumeUrl: "", // add public/resume.pdf and set this to "/resume.pdf" to show "Download CV" buttons
+  photo: "/me.jpg",
 };
 
 export const socials = [
-  { label: "GitHub", href: "https://github.com/your-username", handle: "@your-username" }, // TODO
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/your-username/", handle: "in/your-username" }, // TODO
-  // { label: "X", href: "https://x.com/your-username", handle: "@your-username" },
-  // { label: "LeetCode", href: "https://leetcode.com/your-username/", handle: "your-username" },
+  { label: "GitHub", href: "https://github.com/ar-sohan", handle: "@ar-sohan" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/md-arif-shahriar-sohan-4080321b2/", handle: "in/md-arif-shahriar-sohan" },
+  { label: "Facebook", href: "https://www.facebook.com/arif.sohan.77/", handle: "arif.sohan.77" },
 ];
 
 /**
  * Contact form email delivery (free, no server needed).
- * 1. Go to https://web3forms.com, enter the email you want messages sent to.
+ * 1. Go to https://web3forms.com and enter arsohan101@gmail.com.
  * 2. Paste the access key they email you below. It's safe to be public.
+ * Until then the form opens the visitor's email app instead.
  */
 export const contactForm = {
-  web3formsKey: "", // TODO: e.g. "a1b2c3d4-...."
-  responseTime: "I usually reply within 24 hours.",
-  topics: ["A job opportunity", "A freelance project", "A collaboration", "Just saying hi"],
+  web3formsKey: "",
+  responseTime: "I usually reply within a day or two.",
+  topics: ["An internship or job", "A freelance project", "Research or collaboration", "Just saying hi"],
 };
 
 export const about = {
   paragraphs: [
-    // TODO: 2–4 short paragraphs in your own voice.
-    "I started programming by breaking things on my own computer and now I get paid to fix them on other people's. I like small teams, short feedback loops and products that respect people's time.",
-    "My favourite problems are the unglamorous ones: a checkout that's two seconds faster, a form that finally works with a screen reader, a deploy that no longer needs a checklist.",
-    "Outside of client work I contribute to open source, write about what I learn, and keep a running list of side projects that are 80% done.",
+    "I'm Arif, though most people call me Sohan. I'm a Computer Science & Engineering student at AIUB in Dhaka, and I like building software for problems I can actually see around me: EV drivers with nowhere to charge, fish farmers losing ponds to low oxygen at night, people who don't know they're on the way to diabetes.",
+    "My path into code was a bit accidental. After my SSC exams a senior at our local playground showed me some programming, and I started writing Python on my phone. SQL came next, mostly because it looked cool in my notebook. Programming Hero's web development course turned that curiosity into a direction, and I've been building for the web ever since.",
+    "These days I split my time between full-stack work (Next.js, NestJS, PostgreSQL, Redis) and research. My thesis looks at LLM agents with long-term memory and just-in-time adaptive interventions for prediabetes, and I take part in literature reviews on medical machine learning and AI security. Outside of that I practise competitive programming in C++.",
   ],
   skills: [
-    { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL"] },
-    { group: "Frontend", items: ["React", "Next.js", "Astro", "Tailwind CSS"] },
-    { group: "Backend", items: ["Node.js", "Express", "PostgreSQL", "MongoDB"] },
-    { group: "Tools", items: ["Git", "Docker", "AWS", "Figma"] },
+    { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "C++", "C#", "PHP", "SQL", "R"] },
+    { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "TanStack Query", "Astro"] },
+    { group: "Backend", items: ["Node.js", "NestJS", "Express", "Laravel", "ASP.NET"] },
+    { group: "Data & AI", items: ["PostgreSQL", "MongoDB", "Redis", "MySQL", "LLM agents & RAG"] },
+    { group: "Tools", items: ["Git", "Docker", "Figma", "Postman", "VS Code"] },
   ],
-  // What you're up to right now. Update it every few months.
   now: [
-    { label: "Building", text: "A budgeting app for freelancers in Bangladesh." },
-    { label: "Learning", text: "Rust, one small CLI tool at a time." },
-    { label: "Reading", text: "Designing Data-Intensive Applications." },
+    { label: "Building", text: "ChargeHub, a marketplace for EV parking and charging in Dhaka." },
+    { label: "Researching", text: "AI coaching agents with long-term memory for prediabetes (thesis)." },
+    { label: "Learning", text: "CS fundamentals at Phitron, and competitive programming in C++." },
   ],
 };
 
-// Newest first.
-export const experience = [
+export type Role = {
+  company: string;
+  role: string;
+  start?: string;
+  end?: string;
+  location?: string;
+  summary: string;
+  points: string[];
+};
+
+// Newest first. Add dates where you have them.
+export const experience: Role[] = [
   {
-    company: "Company name", // TODO
-    role: "Software Engineer",
-    start: "2025",
+    company: "American International University-Bangladesh",
+    role: "Undergraduate thesis researcher",
+    start: "2026",
     end: "Present",
     location: "Dhaka",
-    summary: "One sentence about the team and what you own.",
+    summary:
+      "Thesis research on LLM coaching agents for people with prediabetes, combining a risk model, long-term memory and adaptive interventions.",
     points: [
-      "Shipped X, which did Y for Z users.",
-      "Cut page load time from 4s to 1.2s by doing A.",
+      "Built a research prototype that pairs a calibrated six-model risk ensemble with an LLM chat agent, SQLite memory and safety guardrails.",
+      "Designed five experiments covering feature extraction from chat, memory ablation, missing data, intervention policies and safety.",
+      "Reviewed literature across eight areas, from prediabetes prediction and CGM to JITAI and self-improving agents.",
     ],
   },
   {
-    company: "Previous company",
-    role: "Junior Developer",
-    start: "2023",
-    end: "2024",
+    company: "AIUB research groups",
+    role: "Literature review contributor",
+    start: "2025",
+    end: "Present",
+    location: "Dhaka",
+    summary: "Collaborative literature reviews with classmates on applied machine learning and AI security.",
+    points: [
+      "Reviewed papers on thyroid cancer recurrence prediction with boosting models.",
+      "Contributed to reviews on intrusion detection systems and prompt-injection attacks on LLMs.",
+    ],
+  },
+  {
+    company: "Freelance",
+    role: "Computer science tutor",
+    location: "Dhaka",
+    summary: "One-to-one tutoring in programming and core computer science subjects.",
+    points: [
+      "Planned lessons around each student's level and learning style.",
+      "Explained programming fundamentals through small, hands-on exercises.",
+    ],
+  },
+  {
+    company: "Freelance",
+    role: "Digital marketing",
     location: "Remote",
-    summary: "One sentence about the team and what you owned.",
-    points: ["Built and maintained B.", "Worked with the design team on C."],
+    summary: "SEO, social media and content work, after completing UY Lab's professional digital marketing programme.",
+    points: [
+      "Planned SEO and social media content, and ran ads with Google Ads and Meta Business Suite.",
+      "Used generative AI tools to draft blog posts, ad copy and visuals.",
+    ],
   },
 ];
 
 export const education = [
   {
-    school: "Your University", // TODO
+    school: "American International University-Bangladesh (AIUB)",
     degree: "B.Sc. in Computer Science & Engineering",
+    start: "2023",
+    end: "Present",
+    note: "CGPA 3.82 out of 4.00 so far.",
+  },
+  {
+    school: "Cantonment Public School & College, Rangpur",
+    degree: "Higher Secondary Certificate (Science)",
     start: "2019",
-    end: "2023",
-    note: "Thesis, CGPA or an award (optional).",
+    end: "2021",
+    note: "GPA 5.00 out of 5.00.",
+  },
+  {
+    school: "Ranisankail Pilot Boys High School",
+    degree: "Secondary School Certificate (Science)",
+    start: "2017",
+    end: "2019",
+    note: "GPA 5.00 out of 5.00.",
   },
 ];
 
-// Optional; leave empty to hide.
-export const certifications: { label: string; issuer: string; year: string; href: string }[] = [
-  // { label: "AWS Certified Cloud Practitioner", issuer: "Amazon", year: "2025", href: "https://..." },
+export type Certification = {
+  label: string;
+  issuer: string;
+  year?: string;
+  image?: ImageMetadata;
+  href?: string;
+};
+
+// Newest first.
+export const certifications: Certification[] = [
+  { label: "Generative AI Mastermind", issuer: "Outskill", image: outskill },
+  { label: "Responsive Web Design", issuer: "freeCodeCamp", year: "2024", image: freecodecamp },
+  { label: "Professional Online Digital Marketing", issuer: "UY Lab", year: "2023", image: uylab },
+  { label: "2023 Aspire Leaders Program", issuer: "Aspire Institute", year: "2023", image: aspire },
+  { label: "IT Essentials: PC Hardware and Software", issuer: "Cisco Networking Academy", year: "2023", image: cisco },
+  { label: "Science Poster Contest, Certificate of Appreciation", issuer: "Department of Physics, AIUB", year: "2023", image: poster },
+  { label: "Python Core", issuer: "Sololearn", year: "2022", image: python },
+  { label: "SQL", issuer: "Sololearn", year: "2020", image: sql },
+];
+
+// Courses in progress (shown under Education).
+export const learning = [
+  { label: "CSE Fundamentals with Phitron", note: "Spring 2025, batch 07" },
+  { label: "Web development course", note: "Programming Hero" },
 ];
 
 export const nav = [
