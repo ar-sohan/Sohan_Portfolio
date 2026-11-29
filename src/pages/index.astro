@@ -10,7 +10,10 @@ const featured = (await getCollection("projects", (p) => p.data.featured)).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const current = experience[0];
-const letters = [...person.name];
+// Words wrap naturally; letters inside a word animate one by one.
+const words = person.name.split(" ");
+let n = 0;
+const wordLetters = words.map((w) => [...w].map((ch) => ({ ch, i: n++ })));
 ---
 
 <Base>
@@ -33,11 +36,15 @@ const letters = [...person.name];
       <p>{person.role}</p>
     </div>
 
-    <h1 class="display-xl mt-6 md:mt-10" aria-label={person.name}>
+    <h1 class="display-xl mt-6 flex flex-wrap gap-x-[0.22em] md:mt-10" aria-label={person.name}>
       {
-        letters.map((ch, i) => (
-          <span class="hero-letter inline-block" style={`--i:${i}`} aria-hidden="true">
-            {ch === " " ? " " : ch}
+        wordLetters.map((letters) => (
+          <span class="inline-block whitespace-nowrap" aria-hidden="true">
+            {letters.map(({ ch, i }) => (
+              <span class="hero-letter inline-block" style={`--i:${i}`}>
+                {ch}
+              </span>
+            ))}
           </span>
         ))
       }
@@ -111,6 +118,11 @@ const letters = [...person.name];
   .hero-letter {
     animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: calc(var(--i) * 45ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-letter {
+      animation: none;
+    }
   }
   @keyframes rise {
     from {

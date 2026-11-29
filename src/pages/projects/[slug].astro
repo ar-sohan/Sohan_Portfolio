@@ -60,7 +60,12 @@ const { Content } = await render(project);
                 Source code <Icon name="arrow" size={14} />
               </a>
             )}
-            {!data.live && !data.code && <span class="text-muted">Private project</span>}
+            {data.links.map((l) => (
+              <a href={l.href} target="_blank" rel="noopener noreferrer" class="link inline-flex items-center gap-1">
+                {l.label} <Icon name="arrow" size={14} />
+              </a>
+            ))}
+            {!data.live && !data.code && data.links.length === 0 && <span class="text-muted">Private project</span>}
           </dd>
         </div>
       </dl>
